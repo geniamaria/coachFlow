@@ -1,4 +1,5 @@
 import { Bell, Search } from "lucide-react";
+import LogoutButton from "@/components/logoutButton";
 
 export default function DashboardHeader() {
   return (
@@ -35,6 +36,9 @@ export default function DashboardHeader() {
 
           <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-green-600" />
         </button>
+
+        {/* SAIR */}
+        <LogoutButton />
 
         {/* PERFIL */}
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-600 font-semibold text-white">
