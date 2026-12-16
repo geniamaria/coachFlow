@@ -1,0 +1,24 @@
+{
+  "appId": "com.coachflow.app",
+  "appName": "CoachFlow",
+  "webDir": "public",
+  "server": {
+    "url": "https://SEU-DOMINIO-PRODUCAO.exemplo.com",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#16a34a"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#16a34a",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true
+    }
+  }
+}

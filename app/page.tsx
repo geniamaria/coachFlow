@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { connection } from "next/server";
-import { Dumbbell } from "lucide-react";
 import Hero, {
   type HeroAppointment,
   type HeroStats,
@@ -9,6 +7,7 @@ import Footer from "@/components/footer";
 import Features from "@/components/features";
 import HowItWorks from "@/components/howItworks";
 import CallToAction from "@/components/callToAction";
+import SiteHeader from "@/components/siteHeader";
 import { prisma } from "@/lib/prisma";
 
 function todayISO() {
@@ -98,77 +97,11 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-gray-50">
-      {/* HEADER */}
-      <header className="border-b bg-white shadow-sm">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          {/* Logo / Nome do treinador */}
-          <Link href="/" className="flex items-center gap-3">
-            <div className="rounded-full bg-green-600 p-2 text-white">
-              <Dumbbell size={24} />
-            </div>
-
-            <div>
-              <h1 className="text-xl font-bold text-gray-900">CoachFlow</h1>
-              <p className="text-sm text-gray-500">
-                Maria Genia • Personal Trainer
-              </p>
-            </div>
-          </Link>
-
-          {/* Navegação */}
-          <nav className="hidden items-center gap-8 text-sm font-medium text-gray-700 md:flex">
-            <Link href="/" className="transition hover:text-green-600">
-              Home
-            </Link>
-
-            <Link href="/clients" className="transition hover:text-green-600">
-              Clientes
-            </Link>
-
-            <Link href="/schedule" className="transition hover:text-green-600">
-              Agenda
-            </Link>
-
-            <Link href="/training" className="transition hover:text-green-600">
-              Planos
-            </Link>
-
-            <Link href="/progress" className="transition hover:text-green-600">
-              Desempenho
-            </Link>
-
-            <Link href="/payments" className="transition hover:text-green-600">
-              Pagamentos
-            </Link>
-
-            <Link href="/contacts" className="transition hover:text-green-600">
-              Contactos
-            </Link>
-          </nav>
-
-          {/* Botão */}
-          <Link
-            href="/dashboard"
-            className="rounded-full bg-green-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-green-700"
-          >
-            Dashboard
-          </Link>
-        </div>
-      </header>
-
-      {/* HERO  */}
+      <SiteHeader />
       <Hero stats={stats} appointments={appointments} />
-
-      {/* FUNCIONALIDADES */}
       <Features />
-
-      {/* COMO FUNCIONA */}
       <HowItWorks />
-
-      {/* CALL TO ACTION */}
       <CallToAction />
-      
-      {/* FOOTER */}
       <Footer />
     </main>
   );
