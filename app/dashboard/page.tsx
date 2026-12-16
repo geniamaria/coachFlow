@@ -115,12 +115,12 @@ export default async function Dashboard() {
       <DashboardSidebar />
 
       {/* CONTEÚDO */}
-      <div className="ml-64">
+      <div className="md:ml-64">
         {/* HEADER */}
         <DashboardHeader />
 
         {/* ÁREA PRINCIPAL */}
-        <div className="p-8">
+        <div className="p-4 pt-20 md:p-8 md:pt-8">
           {/* ESTATÍSTICAS */}
           <DashboardStats
             clientsCount={data.clientsCount}

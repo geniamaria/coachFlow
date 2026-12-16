@@ -10,17 +10,17 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // A raiz vai sempre para o login (mesmo com sessão ativa).
+  if (pathname === "/") {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
   const token = await getToken({
     req: request,
     secret: process.env.NEXTAUTH_SECRET,
   });
 
   if (token) {
-    // Com sessão, a raiz vai direto para o dashboard.
-    if (pathname === "/") {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
-    }
-
     return NextResponse.next();
   }
 
@@ -29,7 +29,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
-  // Sem sessão: todas as páginas privadas (e a raiz) vão para o login.
+  // Sem sessão: todas as páginas privadas vão para o login.
   return NextResponse.redirect(new URL("/login", request.url));
 }
 
